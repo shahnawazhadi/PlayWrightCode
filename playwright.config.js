@@ -10,7 +10,7 @@ const config=({
   expect: {
      timeout : 40000,
   },
-reporter: 'html',
+reporter: [['html'],['allure-playwright',{outputFolder: 'my-allure-results'}]],
   use: {
     browserName: 'chromium',
     ignoreHTTPSErrors: true,
