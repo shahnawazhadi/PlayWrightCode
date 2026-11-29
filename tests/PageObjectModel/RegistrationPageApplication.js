@@ -1,4 +1,6 @@
+import { expect } from "allure-playwright";
 import {RegistrationLocators} from "../PageObjectModel/RegistrationLocators";
+
 exports.RegistrationPageApplication=class RegistrationPageApplication{
     
     constructor (page){
@@ -18,10 +20,12 @@ exports.RegistrationPageApplication=class RegistrationPageApplication{
        await this.locator.Register_MObile_Number.fill("8744928101");
        await this.locator.Register_Select_Option.selectOption({index:1});
        await this.locator.Register_Radio_Select.nth(1).check();
-       await this.locator.Register_User_Password.fill('8744928101');
-       await this.locator.Register_Confirm_Password.fill('8744928101');
+       await this.locator.Register_User_Password.fill('8744928101Idea');
+       await this.locator.Register_Confirm_Password.fill('8744928101Idea');
        await this.locator.Register_Checkbox.check();
        await this.locator.Register_Registration_Button_click.click();
+      const succ= await this.locator.Register_Success_Message.textContent();
+      await expect(succ).toContain('Account Created Successfully');
 
 
 

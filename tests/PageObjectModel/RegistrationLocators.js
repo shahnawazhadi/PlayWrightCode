@@ -12,5 +12,7 @@ exports.RegistrationLocators=class RegistrationLocators{
         this.Register_Confirm_Password=page.getByPlaceholder('Confirm Passsword');
         this.Register_Checkbox=page.locator('input[type="checkbox"]');
         this.Register_Registration_Button_click=page.locator('#login');
+        this.Register_Success_Message=page.locator('h1.headcolor');
+        this.Register_Success_Login_Success_Home_Icon=page.locator('.fa-home');
     }
 };

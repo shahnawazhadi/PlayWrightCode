@@ -6,6 +6,7 @@ const registerpage=new RegistrationPageApplication(page);
 await registerpage.goto();
 await registerpage.registration();
 
+
 // await page.goto("https://rahulshettyacademy.com/client/#/auth/login");c
 // await page.getByRole('link',{name:'Register',exact:true}).click();
 // await page.getByPlaceholder('First Name').fill("shahnawaz");
