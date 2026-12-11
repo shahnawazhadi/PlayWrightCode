@@ -1,6 +1,12 @@
 const{test,expect}=require('@playwright/test');
-test('select',async({page})=>{
-await page.goto("");
-await page.locator().selectOption({index:2});
+test('onclick',async({page})=>{
+await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+page.on('dialog',async(dialog)=>{
+    const msg=dialog.message();
+    console.log(msg);
+    dialog.dismiss();
 
+});
+
+await page.click("#confirmbtn");
 })
