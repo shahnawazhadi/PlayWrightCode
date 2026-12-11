@@ -1,30 +1,16 @@
-const {test,expect}=require('@playwright/test');
-test.only('Parent Child Window Handling', async ({ page, context }) => {
-
-  // Open the parent page
-  await page.goto('https://rahulshettyacademy.com/loginpagePractise/');  
- const chlink=await page.locator('a.blinkingText').first()
-  // Click that opens a new window/tab
-  const [childPage] = await Promise.all([
-    context.waitForEvent('page'),  // wait for new page
-   
-    chlink.click() // the button/link that opens child
-  ]);
-
-  // Wait for child page to load
-  await childPage.waitForLoadState();
-
-  // Get text from child window
-  const childText = await childPage.textContent('a[href*="mailto"]');  
-  console.log("Child Text:", childText);
-
-  // Assert the text
-  expect(childText).toContain('mentor@rahulshettyacademy.com');
-
-  // Switch back to parent
-  await page.bringToFront();
-
-  // Now parent actions
- await page.fill('#username', childText);
- //await page.pause();
+const{test,expect}=require('@playwright/test');
+test('Switch Window', async({browser})=>{
+const context=await browser.newContext();
+const page=await context.newPage();
+await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
+const doclink=await page.locator("div a[class='blinkingText']").first();
+const [newPage]=await Promise.all([
+context.waitForEvent('page'),
+doclink.click(),
+])
+const childtxt=await newPage.locator("p.red").textContent();
+console.log(childtxt);
+page.bringToFront();
+await page.locator("#username").fill(childtxt);
+await page.locator("#username").inputValue();
 });
