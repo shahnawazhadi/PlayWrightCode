@@ -1,0 +1,4 @@
+[ 'Instructor' ]
+[ 'Course' ]
+[ 'Price' ]
+locator('table[id=\'product\'] tbody tr').locator('td').nth(19)

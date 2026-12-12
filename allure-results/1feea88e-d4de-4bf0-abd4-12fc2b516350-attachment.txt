@@ -1,0 +1,4 @@
+[ 'Instructor' ]
+[ 'Course' ]
+[ 'Price' ]
+[ '33' ]
