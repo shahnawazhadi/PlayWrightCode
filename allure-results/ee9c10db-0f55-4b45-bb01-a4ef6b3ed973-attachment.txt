@@ -1,0 +1,7 @@
+{
+  status: 'OK',
+  place_id: '76faa0e06e1338df03ececeacb0ca9c2',
+  scope: 'APP',
+  reference: 'd5ba465bef01d8703f2a046dc9ff2fa2d5ba465bef01d8703f2a046dc9ff2fa2',
+  id: 'd5ba465bef01d8703f2a046dc9ff2fa2'
+}
